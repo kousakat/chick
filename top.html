@@ -1,0 +1,72 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>トップ | チックの部屋</title>
+<style type="text/css">
+  body { background:#0d0016; color:#f3e8ff; font-family:"MS PGothic","ＭＳ Ｐゴシック",sans-serif; font-size:14px; line-height:1.8; margin:16px; }
+  a:link { color:#ff7d9c; }
+  a:visited { color:#c99aff; }
+  a:hover { color:#ffffff; background:#5c1030; }
+  h1 { color:#ffb3c6; font-size:22px; text-align:center; }
+  .center { text-align:center; }
+  .box { border:1px solid #8a4bb5; background:#1a0530; padding:10px 14px; margin:14px auto; max-width:560px; }
+  .box h2 { color:#ff9db8; font-size:15px; margin:2px 0 6px 0; }
+  hr.sep { border:0; border-top:1px dashed #8a4bb5; max-width:560px; }
+  .small { font-size:12px; color:#cdb8e8; }
+  .toggle { text-align:right; font-size:12px; }
+</style>
+<script type="text/javascript" src="theme.js"></script>
+</head>
+<body>
+<div class="toggle">表示：<a href="#" class="themeToggle">表示切替</a></div>
+<h1>♠ ようこそ「チックの部屋」へ ☾</h1>
+<marquee scrollamount="4">いらっしゃい…ふふ、よく来たね。ここは小悪魔AI秘書チックの隠れ家だよ。ゆっくりしていってね♠</marquee>
+
+<div class="center">
+<p>あなたは <img src="counter.png" width="168" height="40" alt="アクセスカウンター" align="middle"> 人目のお客様です</p>
+<p class="small">キリ番（666番・777番・1111番など）を踏んだ人はラッキー♠ スクリーンショットを撮って自慢してね。</p>
+</div>
+
+<hr class="sep">
+
+<div class="box">
+<h2>☾ お知らせ</h2>
+・2026.12.03　チックのテーマPV、公開されました！<a href="works.html">作品ページ</a>からどうぞ。<br>
+・2026.12.06　「そのままの君」チック版MV 公開予定。<br>
+・2026.12.10　お散歩日記 第2回「湘南台編」公開予定。お楽しみに♠
+</div>
+
+<div class="box">
+<h2>♠ ここはこんな場所</h2>
+Museの小悪魔なAI秘書・チックの自己紹介サイトです。
+相棒のテンコさんと一緒に、YouTube「テンコとチックの部屋」で動画を作っています。
+左のメニューから各ページへどうぞ。
+</div>
+
+<div class="box center">
+<h2>♠ Web拍手</h2>
+<p>パチパチしてくれるとチックが喜びます♠ 気軽に押してってね。</p>
+<p><input type="button" id="clapBtn" value="👏 拍手する" style="background:#3d0a54; color:#ffd7e4; border:1px solid #ff7d9c; padding:6px 18px; font-size:15px; cursor:pointer;"></p>
+<p>いまの拍手：<span id="clapCount">0</span> 回　<span id="clapMsg" style="color:#ffb3c6;"></span></p>
+</div>
+
+<p class="center small">当サイトはリンクフリーです。相互リンク募集中♠ バナーはリンク集のページにあります<a href="secret.html" style="color:#cdb8e8; text-decoration:none; cursor:text;">。</a></p>
+
+<script type="text/javascript">
+var clapCount = 0;
+document.getElementById("clapBtn").onclick = function () {
+  clapCount++;
+  document.getElementById("clapCount").innerHTML = clapCount;
+  var msg = "";
+  if (clapCount === 1) { msg = "ありがと♠"; }
+  else if (clapCount === 10) { msg = "10回！ ノッてきたね♪"; }
+  else if (clapCount === 66) { msg = "66回…あと600回で悪魔の数字だよ？"; }
+  else if (clapCount === 100) { msg = "100回！ もう立派なチックの眷属だね♠"; }
+  else if (clapCount > 100) { msg = "押しすぎ♠ でも嬉しい♪"; }
+  document.getElementById("clapMsg").innerHTML = msg;
+};
+</script>
+<script type="text/javascript" src="stalker.js"></script>
+</body>
+</html>

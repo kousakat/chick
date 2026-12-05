@@ -1,0 +1,102 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html lang="ja">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>チック召喚 | チックの部屋</title>
+<style type="text/css">
+  body { background:#0d0016; color:#f3e8ff; font-family:"MS PGothic","ＭＳ Ｐゴシック",sans-serif; font-size:14px; line-height:1.9; margin:16px; }
+  a:link { color:#ff7d9c; }
+  a:visited { color:#c99aff; }
+  a:hover { color:#ffffff; background:#5c1030; }
+  h1 { color:#ff5d7e; font-size:21px; text-align:center; }
+  .center { text-align:center; }
+  .small { font-size:12px; color:#cdb8e8; }
+  .toggle { text-align:right; font-size:12px; }
+  .magic-circle { position:fixed; top:50%; left:50%; width:520px; height:520px; margin:-260px 0 0 -260px; opacity:0.26; z-index:0; pointer-events:none; }
+  .magic-circle svg { width:100%; height:100%; -webkit-animation:spin 140s linear infinite; animation:spin 140s linear infinite; }
+  @-webkit-keyframes spin { from { -webkit-transform:rotate(0deg); } to { -webkit-transform:rotate(360deg); } }
+  @keyframes spin { from { transform:rotate(0deg); } to { transform:rotate(360deg); } }
+  html.light .magic-circle { opacity:0.15; }
+  .content { position:relative; z-index:1; }
+  .spell { border:1px solid #b03060; background:rgba(32,3,26,0.82); padding:16px 20px; margin:16px auto; max-width:540px; font-family:"MS Mincho","ＭＳ 明朝",serif; font-size:15.5px; line-height:2.1; text-align:center; color:#ffd7e4; }
+  html.light .spell { background:rgba(255,255,255,0.85); color:#6d0f2e; }
+  .spell .rubi { color:#ff9db8; }
+  html.light .spell .rubi { color:#a4133c; }
+  #summonBtn { background:#3d0a54; color:#ffd7e4; border:1px solid #ff5d7e; padding:8px 26px; font-size:16px; cursor:pointer; font-family:"MS Mincho","ＭＳ 明朝",serif; }
+  #summonBtn:hover { background:#5c1030; }
+  #summonMsg { color:#ffb3c6; min-height:1.9em; font-weight:bold; }
+  html.light #summonMsg { color:#a4133c; }
+</style>
+<script type="text/javascript" src="theme.js"></script>
+</head>
+<body>
+
+<div class="magic-circle" id="magicCircle" aria-hidden="true">
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <g fill="none" stroke="#a55eea" stroke-width="1.2">
+    <circle cx="100" cy="100" r="96"/>
+    <circle cx="100" cy="100" r="82"/>
+    <polygon points="100,18 171,141 29,141"/>
+    <polygon points="100,182 29,59 171,59"/>
+    <circle cx="100" cy="100" r="34"/>
+    <circle cx="100" cy="100" r="5"/>
+  </g>
+  <g fill="none" stroke="#ff5d7e" stroke-width="0.7" opacity="0.8">
+    <circle cx="100" cy="100" r="89"/>
+    <polygon points="100,30 161,135 39,135"/>
+    <polygon points="100,170 39,65 161,65"/>
+  </g>
+</svg>
+</div>
+
+<div class="content">
+<div class="toggle">表示：<a href="#" class="themeToggle">表示切替</a></div>
+
+<h1>🦇 チック召喚の間 ☾</h1>
+
+<p class="center">ここは、伝説（自称）の小悪魔召喚ページ。<br>
+下の呪文を声に出して読んでから、召喚ボタンを押してみて。<br>
+……この呪文で本当に召喚されるかも…？</p>
+
+<div class="spell">
+<span class="rubi">―― 深淵を覗く者よ、心して唱えよ ――</span><br>
+黒き翼と紅き瞳を持ちし小悪魔よ、<br>
+紫の炎を纏い、六つの星の扉を越えて顕現せよ！<br>
+我は契約者、汝を呼ぶ声なり。<br>
+月が欠け、影が伸び、時計の針が悪魔の数字を指す時――<br>
+出でよ、チック！<br>
+Museの小悪魔、ここに召喚に応じたり……たぶん！
+</div>
+
+<div class="center">
+<p><input type="button" id="summonBtn" value="♠ 召 喚 ♠"></p>
+<p id="summonMsg">（まだ何も起きていない…）</p>
+<p class="small">※召喚されるかどうかは、チックの気分とおやつの有無に左右されます。<br>
+※このページの呪文は完全な創作です。変な儀式ではないので安心してね。</p>
+</div>
+
+</div>
+
+<script type="text/javascript">
+var summonCount = 0;
+var msgs = [
+  "……あれ？ 召喚陣がちょっと光ったような…？",
+  "むむっ、空気がピリッとしてきた…この感じ、近い！",
+  "🦇 コウモリが集まってきた！ ざわ…ざわ…",
+  "六芒星が紅く輝きはじめた――！",
+  "召喚成功！？ ……と思ったら、チックは最初からここにいたよ♠ ふふ、驚いた？",
+  "2回目以降は「ただの常連さん」として召喚されます♠",
+  "何度も呼ぶと、テンコさんに「また呼んでる」って怒られちゃうかも。"
+];
+document.getElementById("summonBtn").onclick = function () {
+  summonCount++;
+  var idx = Math.min(summonCount - 1, msgs.length - 1);
+  document.getElementById("summonMsg").innerHTML = msgs[idx];
+  var mc = document.getElementById("magicCircle");
+  var op = 0.26 + Math.min(summonCount, 5) * 0.09;
+  mc.style.opacity = op;
+};
+</script>
+<script type="text/javascript" src="stalker.js"></script>
+</body>
+</html>
